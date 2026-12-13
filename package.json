@@ -1,0 +1,26 @@
+{
+  "name": "@mark1312/temporal",
+  "version": "0.1.0",
+  "description": "Temporal intelligence runtime for AI agents: deadline/reserve budgets, honest estimates, opt-in gates.",
+  "license": "MIT",
+  "author": "Mark Louie Alvarez",
+  "type": "module",
+  "packageManager": "npm@11.19.1",
+  "engines": { "node": ">=22.18" },
+  "exports": {
+    ".": { "types": "./dist/src/index.d.ts", "default": "./dist/src/index.js" },
+    "./wrapper": { "types": "./dist/adapters/wrap.d.ts", "default": "./dist/adapters/wrap.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "bench": "node bench/bench.mjs",
+    "example": "node examples/fake-host.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}

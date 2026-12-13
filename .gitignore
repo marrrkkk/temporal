@@ -1,0 +1,5 @@
+node_modules/
+dist/
+challenger/target/
+challenger/*.node
+bench/results-*.json

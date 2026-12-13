@@ -1,4 +1,5 @@
 export { FakeClock, systemClock, type Clock } from './clock.ts';
+export { DurationEstimator, DurationSamples } from './estimate.ts';
 export {
   DEFAULT_CAPABILITIES,
   type Candidate,

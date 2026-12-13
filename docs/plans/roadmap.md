@@ -1,6 +1,6 @@
 # Roadmap and gates
 
-No dates or delivery guarantees. Current work is research only; no runtime implemented.
+No dates or delivery guarantees. Phase 01 (core) gate passed 2026-12-13; see [progress](../progress.md).
 
 1. [Core](../phases/phase-01-core.md): deterministic time/budget model and fake host; prove arithmetic, privacy, simple baseline and low overhead.
 2. [First integration](../phases/phase-02-first-integration.md): compare host seams and select one real adapter only after feasibility tests; demonstrate awareness and any supported control.

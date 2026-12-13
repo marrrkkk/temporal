@@ -1,6 +1,6 @@
 # System architecture
 
-Status: proposed, not implemented. [Evidence and alternatives](../research/integration-ecosystem.md); [decisions](../decisions/architecture-decisions.md).
+Status: core implemented (Phase 01, TypeScript default per ADR-02); adapters in progress. [Evidence and alternatives](../research/integration-ecosystem.md); [decisions](../decisions/architecture-decisions.md).
 
 ```text
 host agent -> native hooks / middleware / caller-owned wrappers

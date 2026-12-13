@@ -6,6 +6,7 @@ export {
   type AdmissionInput,
   type AdmissionResult,
 } from './policy.ts';
+export { TemporalRun, createRun } from './run.ts';
 export {
   DEFAULT_CAPABILITIES,
   type Candidate,

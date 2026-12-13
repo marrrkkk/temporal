@@ -1,0 +1,16 @@
+[package]
+name = "temporal_challenger"
+version = "0.1.0"
+edition = "2021"
+description = "Benchmark-only Rust challenger for the temporal admission rule (Phase 01). Not shipped unless the performance gate selects it."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi = { version = "3", features = ["napi9"] }
+napi-derive = "3"
+
+[profile.release]
+lto = true

@@ -74,8 +74,8 @@ need plus an authenticated-transport design review.
 
 ## Next task
 
-Publish `@mark1312/temporal@0.1.1` from merged `main` (0.1.0 was
-published, unpublished by maintainer instruction, and cannot be reused
-within npm's 24-hour window), verify a clean registry install, then
-record it here. Deferred scope reopens per the conditions recorded per
-phase above.
+Published `@mark1312/temporal@0.1.1` on 2026-12-13 (0.1.0 was published,
+unpublished by maintainer instruction, and cannot be reused within
+npm's 24-hour window). Clean registry install verified (core + wrapper
+entry points); one-time publish token revoked after use. Deferred scope
+reopens per the conditions recorded per phase above.

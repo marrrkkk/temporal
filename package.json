@@ -1,6 +1,6 @@
 {
   "name": "@mark1312/temporal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Temporal intelligence runtime for AI agents: deadline/reserve budgets, honest estimates, opt-in gates.",
   "license": "MIT",
   "author": "Mark Louie Alvarez",

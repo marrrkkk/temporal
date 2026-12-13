@@ -9,6 +9,13 @@ export {
 export { TemporalRun, createRun } from './run.ts';
 export { createRunRegistry, type RunRegistry } from './registry.ts';
 export {
+  BudgetCoordinator,
+  type ChildAllocation,
+  type CoordinatorConfig,
+  type CoordinatorSnapshot,
+  type SpawnChildRequest,
+} from './coordinator.ts';
+export {
   DEFAULT_CAPABILITIES,
   type Candidate,
   type Capabilities,

@@ -1,6 +1,12 @@
 export { FakeClock, systemClock, type Clock } from './clock.ts';
 export { DurationEstimator, DurationSamples } from './estimate.ts';
 export {
+  evaluateAdmission,
+  type AdmissionAction,
+  type AdmissionInput,
+  type AdmissionResult,
+} from './policy.ts';
+export {
   DEFAULT_CAPABILITIES,
   type Candidate,
   type Capabilities,

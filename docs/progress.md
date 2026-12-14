@@ -76,6 +76,8 @@ need plus an authenticated-transport design review.
 
 Published `@mark1312/temporal@0.1.1` on 2026-12-13 (0.1.0 was published,
 unpublished by maintainer instruction, and cannot be reused within
-npm's 24-hour window). Clean registry install verified (core + wrapper
-entry points); one-time publish token revoked after use. Deferred scope
-reopens per the conditions recorded per phase above.
+npm's 24-hour window); superseded same-day by 0.1.2 carrying the
+estimator-overflow coverage fix (#16) and the MCP live-agent example
+(#17). Clean registry install verified (core + wrapper entry points);
+one-time publish tokens revoked after each use. Deferred scope reopens
+per the conditions recorded per phase above.

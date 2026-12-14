@@ -1,11 +1,22 @@
 # temporal
 
-Time budgets for AI agents.
+Time awareness for AI agents.
 
-Agents do not know how much time they have used or how long a task will
-take. This library gives them a real clock, a deadline, and time held
-back for finishing. When the budget runs out, optional work stops and
-the agent returns a partial result instead of hanging or failing.
+AI agents have no sense of time. They do not know how long a task
+took, how long the next one will take, or when to stop and wrap up.
+A recent test: an agent estimated an 18 hour project that took it
+about 10 minutes to build. It guessed in human hours, not real time.
+
+temporal gives an agent a live sense of time:
+
+- a clock it can check at any point (`snapshot()`)
+- estimates learned from real measured work, `unknown` until then
+- time held back so the agent can finish properly
+- gates that stop optional work before the held-back time is spent
+
+Deadlines and reserves are how it works. Awareness is the point.
+When time runs out, the agent returns a partial result instead of
+hanging, looping, or dying at a hard timeout.
 
 ```sh
 npm install @mark1312/temporal

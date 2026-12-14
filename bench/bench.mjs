@@ -1,4 +1,4 @@
-// Phase 01 performance gate harness (see docs/plans/testing-and-benchmarking.md).
+// Phase 01 performance gate harness (see docs/architecture.md evidence).
 // Modes: A host-only, B disabled guard, C TypeScript (pure + full run path),
 // D Rust via Node-API binding. Sequential, same process/machine.
 // Usage: npm run build && node bench/bench.mjs

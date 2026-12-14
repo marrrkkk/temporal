@@ -3,7 +3,7 @@
 `temporal` runs in-process with local-only defaults: no network, no
 telemetry, no persistence, and no exporter in the default path. Raw
 prompts, tool arguments/results, code, and secrets are never stored by
-the core (see `docs/architecture/security-and-privacy.md`); host events
+the core (see `docs/architecture.md`); host events
 are validated and bounded, and temporal decisions are **not** a security
 boundary — host authorization remains authoritative.
 

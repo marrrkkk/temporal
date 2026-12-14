@@ -9,8 +9,8 @@ do not route calls through it.
 
 Status: Phase 01–02 implemented (core + TypeScript wrapper adapter);
 Phase 04 in-process multi-agent coordinator included. See
-[docs/progress.md](docs/progress.md) for gate records and
-[docs/integrations/compatibility-matrix.md](docs/integrations/compatibility-matrix.md)
+[docs/index.md](docs/index.md) for status/gates and
+[docs/integrations.md](docs/integrations.md)
 for exactly what is and is not supported.
 
 ## Quick start (offline, from source)
@@ -75,7 +75,7 @@ those calls; nothing is installed globally.
 ## Development
 
 Build/test/benchmark work follows
-[docs/plans/codespaces-free-tier.md](docs/plans/codespaces-free-tier.md)
+the Codespaces free-tier workflow
 (GitHub Codespaces free tier, 2-core, stopped between sessions). The
 runtime itself needs no Codespaces, Docker, cloud, or paid service.
 

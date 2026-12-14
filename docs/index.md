@@ -1,16 +1,8 @@
-# temporal documentation
+# @mark1312/temporal
 
-`temporal` is a published, local-first temporal intelligence runtime for
-AI agents (`@mark1312/temporal`, MIT). It gives an existing agent loop a
-real monotonic deadline budget, a protected verification/finalization
-reserve, evidence-based estimates, stuck signals, and opt-in admission
-gates — embedded in the host process, zero dependencies, no daemon, no
-network, no model calls of its own.
+`@mark1312/temporal` is a temporal intelligence runtime for AI agents. It embeds in the host process — no daemon, network, or model calls — and tracks monotonic deadline budgets, a verification/finalization reserve, work allowance, unknown-first duration estimates, stuck signals, and honest terminal status, with opt-in admission gates at wired boundaries.
 
-This page is the documentation home. The historical research snapshot
-that used to live here as `blueprint.md` was removed once the system it
-described was implemented; the research itself lives under
-[research/](research/).
+Maintained by Mark Louie Alvarez. MIT license. Documentation: [API](api.md) · [Architecture](architecture.md) · [Integrations](integrations.md)
 
 ## Install
 
@@ -18,8 +10,9 @@ described was implemented; the research itself lives under
 npm install @mark1312/temporal
 ```
 
-Requires Node ≥22.18. Two entry points: `@mark1312/temporal` (core) and
-`@mark1312/temporal/wrapper` (caller-owned async operation wrapper).
+- Package: `@mark1312/temporal@0.1.2` on npm
+- Runtime: Node >= 22.18, ESM, zero runtime dependencies
+- Entry points: `@mark1312/temporal` (core) and `@mark1312/temporal/wrapper`
 
 ## Quick start
 
@@ -27,86 +20,122 @@ Requires Node ≥22.18. Two entry points: `@mark1312/temporal` (core) and
 import { createRun, systemClock } from '@mark1312/temporal';
 
 const run = createRun(
-  { runId: 'task-1', totalBudgetMs: 60_000, reserveMs: 10_000, mode: 'observe' },
+  { runId: 'run-1', totalBudgetMs: 60_000, reserveMs: 10_000, mode: 'advise' },
   systemClock(),
 );
-run.observe({ schemaVersion: '0.1', eventId: 'e1', runId: 'task-1',
-              kind: 'tool.start', source: 'my-host', operationId: 'op1' });
-const snap = run.snapshot(); // remainingMs, workAllowanceMs, estimate, stuck, coverage
+
+run.observe({
+  schemaVersion: '0.1',
+  eventId: 'evt-1',
+  runId: 'run-1',
+  kind: 'tool.start',
+  source: 'host',
+  operationId: 'op-1',
+});
+
+// remainingMs, workAllowanceMs, estimate, stuck, coverage
+const snap = run.snapshot();
+
+const capabilities = {
+  gateNewWork: 'supported', // this host can actually block new work
+  cancelRunning: 'unknown',
+  injectContext: 'unknown',
+  timeout: 'unknown',
+};
 const decision = run.decide(
-  { operationId: 'op2', classification: 'optional', expectedMs: 5_000 },
-  { gateNewWork: 'supported', cancelRunning: 'unknown', injectContext: 'unknown', timeout: 'unknown' },
+  { operationId: 'op-2', classification: 'optional', expectedMs: 5_000 },
+  capabilities,
 );
+
 run.reportOutcome(decision.decisionId, 'applied'); // record what the host actually did
-const summary = run.finish('incomplete'); // partial is never upgraded to success
+run.finish('incomplete');
 ```
 
-Runnable versions: `examples/fake-host.ts` (core, offline),
-`examples/wrapper-example.ts` (batch workflow through the wrapper).
+Runnable examples live in `examples/`: `fake-host.ts`, `wrapper-example.ts`,
+`mcp-server.mjs`, `opencode-plugin/`, `opencode-live-test.mjs`, and
+`opencode-plugin-live-test.mjs`. See [Integrations](integrations.md).
 
 ## Concepts
 
-- **Deadline vs reserve.** Total budget (monotonic) minus a
-  verification/finalization reserve = work allowance. Optional work is
-  only admitted against the allowance; required verification may spend
-  the reserve. A reserve prevents optional admission at a real gate —
-  it never guarantees final output.
-- **Modes.** `observe` (default, advice only), `advise`, `enforce`
-  (opt-in; denies/defers only with a declared supported gate, otherwise
-  degrades to advice and says so). Applied vs proposed decisions are
-  recorded separately; nothing claims enforcement it cannot prove.
-- **Unknown-first estimates.** Per-operation-class durations are learned
-  from completed samples (bounded ring buffers). Below the evidence
-  threshold the estimate is `unknown` with a reason — never fabricated.
-- **Stuck signals.** Repeated errors, operations running past the
-  empirical tail, and (only if configured) no milestone progress —
-  always `suspected` with evidence, never a categorical failure.
-- **Coverage.** Duplicate/late/out-of-order/missing events are counted,
-  not hidden. Raw prompts, tool arguments/results, and secrets are
-  never stored by the core.
-- **Multi-agent budgets.** `BudgetCoordinator`: child deadlines bounded
-  by the parent work deadline, parallel wall time never summed, and
-  aggregate effort (agent-seconds) as a separate idempotent reservation
-  quota with lease expiry.
+### Deadline, reserve, and allowance
 
-Full contracts: [API reference](api.md) ·
-[time and budget model](architecture/time-and-budget-model.md) ·
-[event protocol](architecture/event-protocol.md) ·
-[prediction and stuck detection](architecture/prediction-and-stuck-detection.md) ·
-[runtime design](architecture/runtime-design.md) ·
-[security and privacy](architecture/security-and-privacy.md).
+A run has a total budget measured on a monotonic clock, so wall-clock jumps do
+not extend or shrink it. Part of that budget is held back as a reserve for
+verification and finalization. The work allowance is what remains for new work
+once the reserve is subtracted; admission decisions use the allowance, not the
+raw remaining time.
 
-## Integrations
+### Admission modes
 
-- **TypeScript wrapper** (`@mark1312/temporal/wrapper`): gates caller-owned
-  async operations; the tested Phase 02 seam. See
-  [compatibility matrix](integrations/compatibility-matrix.md).
-- **MCP example:** `examples/mcp-server.mjs` exposes
-  `temporal_snapshot/decide/finish` tools; verified with a nested
-  OpenCode agent in [integrations/mcp-example.md](integrations/mcp-example.md).
-- **OpenCode plugin:** `examples/opencode-plugin/` gates every tool call
-  in-process (zero prompt cooperation needed). Verified live: a 90s
-  budget blocked the 3rd of four 25s sleeps at the allowance limit.
-- Not yet: Python port, Claude Code hook adapter (subprocess cost
-  measured at 39.5ms/event median — see
-  [integrations/phase-02-spike.md](integrations/phase-02-spike.md)).
+Gates are opt-in and configurable per run:
+
+- `observe` — record and report, never block.
+- `advise` — surface a recommendation without preventing the work.
+- `enforce` — block work the estimate or allowance says will not fit.
+
+### Estimates
+
+Duration estimates are unknown-first: an operation with no samples reports as
+unknown rather than a guessed number. Estimates improve as observed samples
+accumulate.
+
+### Stuck signals
+
+A run snapshot includes a stuck signal, so a host can detect work that is
+running long past its estimate instead of discovering it at the deadline.
+
+### Coverage
+
+Coverage reports how much of the run has been observed. Gaps mean the picture
+is partial; the runtime does not present unobserved work as known.
+
+### Run lifecycle
+
+A run (`TemporalRun`) owns its budget state in the host process: it
+receives observed events, serves snapshots, answers admission queries
+via `decide`, records outcomes via `reportOutcome`, and closes with an
+honest terminal status via `finish` (for example `incomplete` rather
+than a false success).
+
+### Multi-agent coordinator
+
+`BudgetCoordinator` bounds parent/child work: child deadlines never
+exceed the parent's work deadline, parallel children share one
+wall-clock horizon (durations are never summed as elapsed time), and
+aggregate effort (agent-seconds) is a separate quota tracked with
+idempotent reservations and expiring leases. See [API](api.md).
+
+## Integrations summary
+
+All integrations embed in the host process and gate only at wired boundaries:
+
+| Entry point | Purpose |
+| --- | --- |
+| `@mark1312/temporal` | Core run, clock, snapshot, and admission API |
+| `@mark1312/temporal/wrapper` | Wrapper for gating host/tool calls |
+| MCP example (`examples/mcp-server.mjs`) | Reference MCP server integration |
+| OpenCode plugin (`examples/opencode-plugin/`) | Plugin integration for OpenCode hosts |
+
+Details: [Integrations](integrations.md) and [API](api.md).
 
 ## Evidence and status
 
-- [Progress and gate record](progress.md) — phase outcomes, deferrals.
-- [Phase 01 benchmark report](benchmarks/phase-01.md) — same-host
-  measurements (TS selected over Rust-through-binding, ADR-02) on two
-  Codespaces instances.
-- [Time-problem research](research/time-problem.md) — why agent time
-  awareness matters and what harnesses do today.
-- [Architecture decisions](decisions/architecture-decisions.md).
+| Item | Status |
+| --- | --- |
+| Core library | Implemented, published as `@mark1312/temporal@0.1.2` |
+| Wrapper (`/wrapper` entry point) | Implemented and live-tested |
+| MCP example server | Implemented and live-tested |
+| OpenCode plugin | Implemented and live-tested |
+| Tests (local) | 64 pass, 1 skip |
+| Tests (Codespaces) | 49/49 pass, including Rust parity |
+| Benchmarks (two Codespaces instances) | TS admission 0.019–0.031 µs/op, p99 ≤ 2.97 µs, idle ~0.008% core |
 
-## Limits (read before relying on it)
+## Limits
 
-- Monotonic guarantees are inside one process; cross-process clocks are
-  not assumed synchronized.
-- Gating works only at intercepted boundaries (wrapper/plugin/MCP call
-  sites you wire). Unwired agent internals are invisible and ungated.
-- Cancellation is a recommendation unless your host guarantees more;
-  running side effects are never claimed rolled back.
-- Estimates need samples; cold-start is honestly `unknown`.
+- Estimates stay unknown until samples exist; there is no built-in prior.
+- Gating applies only at wired boundaries (wrapper, plugin, MCP); unwired work
+  is not controlled.
+- Cancellation is advisory unless the host guarantees more.
+- Monotonic-clock guarantees are per-process only.
+- A Python port and a Claude Code hook adapter are deferred; a subprocess
+  boundary measured 39.5 ms/event median in Codespaces.

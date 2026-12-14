@@ -1,7 +1,0 @@
-# Integration strategy
-
-Start with an in-process, framework-independent core and a fake-host contract test. First real integration is a feasibility choice: compare Claude Code hooks (coding-agent coverage; measure process launch and state handoff if command hooks are used), LangChain Python middleware (around-call control; prefer an in-process Python path), and an explicit TypeScript wrapper (simple but less representative). Select after a version-pinned spike using install steps, hook coverage, blocking/timeout behavior, safety, incremental CPU/RSS, tail latency and maintenance. Do not present a fake host as production support. See [tech-stack research](../research/performance-tech-stack.md).
-
-Level 1 awareness requires explicit run setup and a context/snapshot API; no automatic action. Level 2 control requires supported event and gate surfaces plus opt-in enforcement; declare precisely which operations are covered. Provide clear examples with no hosted dependencies, an uninstall path, and capabilities returned at startup. No framework replacement. Later consider MCP as voluntary snapshot access and OTel export as opt-in. Skills can explain usage but cannot enforce it. A coordinator is justified only by demonstrated cross-process requirements.
-
-At every adapter release, pin supported versions, test behavior and failure modes, document installation and cleanup, and update the [matrix](compatibility-matrix.md). Unknown or untested is not supported.

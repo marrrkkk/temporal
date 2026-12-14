@@ -1,7 +1,0 @@
-# Security and privacy
-
-Default local-only, no mandatory network or telemetry. In-memory state by default; persistence and export opt-in with documented retention, deletion, access permissions and quotas. Exclude prompts, code, tool arguments, outputs, secrets and user identifiers; metadata and action hashes can still be sensitive. No model API key is required by the core. Optional integrations must not log credentials or forward data silently.
-
-Threats: malicious tool outputs or instructions manipulate budget guidance; untrusted events forge progress or IDs; local IPC clients request another run's state; leaked traces expose workflow metadata; a policy denies verification or interferes with authorization; timer races leave external side effects incomplete. Treat content as untrusted, keep policy configuration separate, validate size and schema, use least-privilege per-run access, never override host authorization, and explicitly report cancellation as uncertain.
-
-If a coordinator is justified, use authenticated local transport, restrictive file/socket permissions, separate identities and replay-resistant requests; test cross-user isolation and stale leases. Avoid network listeners by default. Document fail-open/fail-closed tradeoffs and recovery; a temporal decision is not a security boundary. Treat process termination as last resort, opt-in, and never promise rollback. Review dependency licenses and supply chain before distribution.

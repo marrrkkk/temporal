@@ -3,7 +3,7 @@ import type { Clock } from './clock.ts';
 /**
  * Local cooperating-harness coordinator for parent/child budgets.
  *
- * Semantics (see docs/architecture/time-and-budget-model.md):
+ * Semantics (see docs/architecture.md):
  * - A child deadline must not exceed the parent *work* deadline
  *   (parent deadline minus its finalization reserve).
  * - Parallel children share one wall-clock horizon; their durations are

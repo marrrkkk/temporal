@@ -197,7 +197,7 @@ export class TemporalRun implements RunHandle {
       wallJumpCount: this.#wallJumpCount,
       estimate: this.#tracker.runEstimate(this.#totalMilestones, this.#minSamples),
       stuck: { suspected: signals.length > 0, signals },
-      coverage: { ...this.#tracker.coverage, openOperations: this.#tracker.openOperationCount() },
+      coverage: this.#tracker.coverageSnapshot(),
     };
   }
 
@@ -297,7 +297,7 @@ export class TemporalRun implements RunHandle {
       reserveUsedMs,
       deadlineUtcMs: this.#deadlineUtcMs,
       expiredAtFinish: remainingMs <= 0,
-      coverage: { ...this.#tracker.coverage, openOperations: this.#tracker.openOperationCount() },
+      coverage: this.#tracker.coverageSnapshot(),
       decisions: {
         proposed: this.#proposed,
         applied: this.#appliedCount,

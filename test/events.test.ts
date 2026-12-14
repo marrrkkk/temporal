@@ -176,6 +176,22 @@ test('no-progress threshold is only armed when configured', () => {
   assert.equal(run2.snapshot().stuck.signals.some((s) => s.kind === 'no_progress'), true);
 });
 
+test('estimator class-cap overflow is visible in coverage, not silent', () => {
+  const clock = new FakeClock(0, 0);
+  const run = createRun(
+    { runId: 'r', totalBudgetMs: 60_000, minEstimateSamples: 1, limits: { maxClasses: 1 } },
+    clock,
+  );
+  run.observe(ev({ eventId: 's1', operationId: 'a' }));
+  clock.advance(10);
+  run.observe(ev({ eventId: 'e1', kind: 'tool.end', operationId: 'a', status: 'ok' }));
+  run.observe(ev({ eventId: 's2', kind: 'model.start', operationId: 'b' }));
+  clock.advance(10);
+  run.observe(ev({ eventId: 'e2', kind: 'model.end', operationId: 'b', status: 'ok' }));
+  assert.equal(run.snapshot().coverage.overflowEvents, 1);
+  assert.equal(run.estimateFor('model').state, 'unknown');
+});
+
 test('events arriving after finish are late and ignored', () => {
   const clock = new FakeClock(0, 0);
   const run = createRun({ runId: 'r', totalBudgetMs: 60_000 }, clock);

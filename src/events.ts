@@ -113,6 +113,15 @@ export class EventTracker {
     return this.#openOps.size;
   }
 
+  /** Coverage copy with estimator class-cap overflow folded into overflowEvents. */
+  coverageSnapshot(): Coverage {
+    return {
+      ...this.coverage,
+      openOperations: this.#openOps.size,
+      overflowEvents: this.coverage.overflowEvents + this.#estimator.overflowAdds,
+    };
+  }
+
   clearOpenOperations(): void {
     this.#openOps.clear();
   }

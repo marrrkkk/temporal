@@ -21,7 +21,7 @@ OpenCode 1.x users: port the `before`/`after` functions to the V1
 
 ## Configure
 
-Plugin options in `opencode.json` (preferred — a long-lived shared
+Plugin options in `opencode.json` (preferred - a long-lived shared
 OpenCode server may not inherit your shell env):
 
 ```jsonc

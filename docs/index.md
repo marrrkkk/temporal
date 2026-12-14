@@ -1,6 +1,6 @@
 # @mark1312/temporal
 
-`@mark1312/temporal` is a temporal intelligence runtime for AI agents. It embeds in the host process — no daemon, network, or model calls — and tracks monotonic deadline budgets, a verification/finalization reserve, work allowance, unknown-first duration estimates, stuck signals, and honest terminal status, with opt-in admission gates at wired boundaries.
+`@mark1312/temporal` is a temporal intelligence runtime for AI agents. It embeds in the host process - no daemon, network, or model calls - and tracks monotonic deadline budgets, a verification/finalization reserve, work allowance, unknown-first duration estimates, stuck signals, and honest terminal status, with opt-in admission gates at wired boundaries.
 
 Maintained by Mark Louie Alvarez. MIT license. Documentation: [API](api.md) · [Architecture](architecture.md) · [Integrations](integrations.md)
 
@@ -69,9 +69,9 @@ raw remaining time.
 
 Gates are opt-in and configurable per run:
 
-- `observe` — record and report, never block.
-- `advise` — surface a recommendation without preventing the work.
-- `enforce` — block work the estimate or allowance says will not fit.
+- `observe` - record and report, never block.
+- `advise` - surface a recommendation without preventing the work.
+- `enforce` - block work the estimate or allowance says will not fit.
 
 ### Estimates
 
@@ -128,7 +128,7 @@ Details: [Integrations](integrations.md) and [API](api.md).
 | OpenCode plugin | Implemented and live-tested |
 | Tests (local) | 64 pass, 1 skip |
 | Tests (Codespaces) | 49/49 pass, including Rust parity |
-| Benchmarks (two Codespaces instances) | TS admission 0.019–0.031 µs/op, p99 ≤ 2.97 µs, idle ~0.008% core |
+| Benchmarks (two Codespaces instances) | TS admission 0.019-0.031 µs/op, p99 ≤ 2.97 µs, idle ~0.008% core |
 
 ## Limits
 

@@ -16,7 +16,6 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test \"test/*.test.ts\"",
-    "bench": "node bench/bench.mjs",
     "example": "node examples/fake-host.ts"
   },
   "devDependencies": {

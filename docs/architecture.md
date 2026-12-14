@@ -10,7 +10,7 @@ Dependencies point inward: adapters call the core; the core never imports adapte
 | --- | --- | --- |
 | `src/types.ts` | Public contracts: `RunConfig`, `TemporalEvent`, `Coverage`, estimates, `Decision`, `RunHandle`, `DEFAULT_CAPABILITIES` (all `unknown`) | â€” |
 | `src/clock.ts` | `Clock` interface (`nowWallMs`, `nowMonoMs`); `systemClock()` (`Date.now`/`performance.now`); deterministic `FakeClock` for tests | â€” |
-| `src/policy.ts` | Pure `evaluateAdmission` rule, shared with the Rust challenger | `types` (type only) |
+| `src/policy.ts` | Pure `evaluateAdmission` rule (was mirrored by a benchmark-only Rust challenger, since removed) | `types` (type only) |
 | `src/estimate.ts` | `DurationSamples` (bounded ring), `DurationEstimator` (per-class caps) | `types` (type only) |
 | `src/events.ts` | `EventTracker`: bounded intake, dedupe, sequencing, open ops, samples, milestone state, coverage, stuck signals | `estimate`, `types` |
 | `src/run.ts` | `TemporalRun`/`createRun`: clock anchoring, budget math, snapshots, `decide`, `finish` | `events`, `policy`, `clock`, `types` |
@@ -84,7 +84,7 @@ Every retained structure has a hard cap (defaults): dedupe window 4096; open ope
 
 ## 9. Performance evidence (summary)
 
-Recorded on two GitHub Codespaces instances (2-core free tier); benchmark harness in `bench/`; the Rust binding is a benchmark-only challenger (`challenger/`, mirrors the pure TS admission rule via Node-API), not a shipped dependency.
+Recorded 2026-12-13 on two GitHub Codespaces instances (2-core free tier). The benchmark harness and Rust Node-API challenger used for these measurements were dev-only artifacts (never shipped) and have been removed from the repo; the numbers below are the recorded results.
 
 | Metric | Instance 1 | Instance 2 |
 | --- | --- | --- |

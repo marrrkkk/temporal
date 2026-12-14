@@ -1,6 +1,6 @@
 # Repository engineering rules
 
-These rules apply repository-wide to people and coding agents. Read them before editing. Use the [master prompt](docs/MASTER_PROMPT.md) for phase-by-phase execution and the [blueprint](blueprint.md) for product scope. This repository starts documentation-only: create source, tooling, and packages only when the authorized phase needs them.
+These rules apply repository-wide to people and coding agents. Read them before editing. Use the [master prompt](docs/MASTER_PROMPT.md) for phase-by-phase execution and the [documentation](docs/index.md) for product scope. This repository starts documentation-only: create source, tooling, and packages only when the authorized phase needs them.
 
 ## Structure and dependency boundaries
 

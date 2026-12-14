@@ -54,7 +54,7 @@ const t0 = Date.now();
 const isWin = process.platform === 'win32';
 // detached:true is required for the nested agent to start reliably on
 // Windows (non-detached hangs pre-start, cmd.exe-string spawn hangs
-// outright — all verified 2026-12-14), but it breaks pipe capture, so
+// outright - all verified 2026-12-14), but it breaks pipe capture, so
 // stdout/stderr go straight to files instead of pipes.
 import { openSync } from 'node:fs';
 const eventsFd = openSync(join(work, 'events.jsonl'), 'w');

@@ -87,7 +87,7 @@ async function main() {
     for (const c of candidates) s += c.remainingMs - c.workAllowanceMs;
     return s;
   });
-  // B: disabled guard — the early-exit a disabled library would take per event.
+  // B: disabled guard - the early-exit a disabled library would take per event.
   results.modes.disabledUsPerOp = batchUs('B disabled guard', () => {
     const enabled = false;
     let s = 0;

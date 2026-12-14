@@ -1,6 +1,6 @@
 // Claude Code command-hook cost spike (Phase 02/03 evidence).
 // Feeds synthetic PreToolUse-shaped JSON payloads to a minimal Node hook
-// script, one fresh subprocess per event — the shape a command-hook
+// script, one fresh subprocess per event - the shape a command-hook
 // adapter would take. No Claude Code process and no model call involved:
 // this measures only spawn + stdin parse + decision write, which is the
 // per-event cost a subprocess adapter would add on top of the core.

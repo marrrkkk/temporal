@@ -11,7 +11,7 @@ import type { Clock } from './clock.ts';
  * - Aggregate effort (agent-seconds) is a separate quota tracked here with
  *   atomic reservations and idempotent operation IDs.
  * - Lease expiry orphans a child visibly and reclaims its reservation; the
- *   child process may still be running elsewhere — expiry never claims it
+ *   child process may still be running elsewhere - expiry never claims it
  *   was stopped. There is no distributed-hard-quota claim.
  */
 export interface CoordinatorConfig {

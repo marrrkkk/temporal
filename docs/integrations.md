@@ -9,8 +9,8 @@ gated, and only powers an adapter has actually tested are claimed.
 | Integration | Status | Gate | Cancel / timeout | Evidence |
 |---|---|---|---|---|
 | SDK / manual wiring | Implemented, tested | Opt-in `enforce` only, at a declared supported gate | Per declared capabilities (see below) | Deterministic tests (`npm test`) |
-| TypeScript wrapper (`@mark1312/temporal/wrapper`) | Implemented, tested | Opt-in `enforce`; throws `TemporalDeniedError` on deny/defer | None — no cancel, no timeout | `adapters/wrap.ts`; `examples/wrapper-example.ts` |
-| MCP example server | Example only, test-verified | None — `observe` mode, advice only | `cancelRunning`/`timeout`: `unsupported` | Nested OpenCode live test (below) |
+| TypeScript wrapper (`@mark1312/temporal/wrapper`) | Implemented, tested | Opt-in `enforce`; throws `TemporalDeniedError` on deny/defer | None - no cancel, no timeout | `adapters/wrap.ts`; `examples/wrapper-example.ts` |
+| MCP example server | Example only, test-verified | None - `observe` mode, advice only | `cancelRunning`/`timeout`: `unsupported` | Nested OpenCode live test (below) |
 | OpenCode plugin (example) | Example, live-verified | `enforce` via `execute.before` throwing | `cancelRunning`/`timeout`: `unsupported`; `injectContext`: `unknown` | Nested OpenCode live test (below) |
 
 ### SDK / manual wiring (explicit)
@@ -86,7 +86,7 @@ Tools: `temporal_snapshot` (budget snapshot), `temporal_decide`
 
 Zero-wiring gating inside OpenCode ≥2 (V2 plugin API, `Plugin.define`).
 OpenCode 1.x would need the `before`/`after` logic ported to the V1
-`server()` hook shape — not shipped.
+`server()` hook shape - not shipped.
 
 Install:
 
@@ -105,7 +105,7 @@ Configure with plugin options in `opencode.json` (preferred):
 ```
 
 `ctx.options` is authoritative; `TEMPORAL_TOTAL_MS` (default 300000)
-and `TEMPORAL_RESERVE_MS` (default 60000) are fallbacks only — env is
+and `TEMPORAL_RESERVE_MS` (default 60000) are fallbacks only - env is
 unreliable with a long-lived shared OpenCode server started without
 them (verified 2026-12-14).
 
@@ -126,7 +126,7 @@ Behavior:
   `ctx.tool.transform`, best-effort: a transform failure is logged and
   never takes down the hooks.
 - Verified live (`examples/opencode-plugin-live-test.mjs`): 90s budget,
-  20s reserve, four 25s sleeps — the 3rd was blocked at the gate,
+  20s reserve, four 25s sleeps - the 3rd was blocked at the gate,
   2 of 4 completed. No prompt cooperation was required.
 
 ## Deferred integrations
@@ -153,8 +153,8 @@ Not shipped, with the reason each is waiting:
 Every adapter must follow these, and reviewers should reject changes
 that do not:
 
-1. Declare each capability per adapter — `supported`, `unsupported`,
-   or `unknown` — for at least `gateNewWork`, `cancelRunning`,
+1. Declare each capability per adapter - `supported`, `unsupported`,
+   or `unknown` - for at least `gateNewWork`, `cancelRunning`,
    `injectContext`, and `timeout`. See the declarations in
    `adapters/wrap.ts` callers, `examples/mcp-server.mjs`, and the
    OpenCode plugin.

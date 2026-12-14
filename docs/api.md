@@ -85,7 +85,7 @@ and never stored.
 
 `RunSummary`: `runId`, `status`, `elapsedMs`, `remainingMs`, `reserveUsedMs`, `deadlineUtcMs: number | null`, `expiredAtFinish`, `coverage`, `decisions: {proposed, applied, enforceable}`, `stuckSuspected`, `estimateState: 'known' | 'unknown'`.
 
-### 6. `decide()` — candidate and decision
+### 6. `decide()` - candidate and decision
 
 ```ts
 interface Candidate {
@@ -165,7 +165,7 @@ class DurationEstimator {
 new BudgetCoordinator(config: CoordinatorConfig)
 // {parentRunId (non-empty), totalBudgetMs (finite > 0), reserveMs? (default 0,
 //  within [0, totalBudgetMs]), effortBudgetMs? (finite > 0), leaseMs? (finite > 0;
-//  default: each child's duration), clock (required)} — invalid: RangeError
+//  default: each child's duration), clock (required)} - invalid: RangeError
 spawnChild(request: SpawnChildRequest): ChildAllocation
 releaseChild(childRunId: string, actualEffortMs?: number): boolean
 expireLeases(): string[]

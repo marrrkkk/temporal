@@ -1,6 +1,6 @@
 // Live test: nested OpenCode agent + temporal plugin (examples/opencode-plugin).
 // A 90s budget with a 20s reserve must BLOCK at least one of four 25s sleep
-// tasks at the tool gate — no prompt cooperation required (plugin hooks
+// tasks at the tool gate - no prompt cooperation required (plugin hooks
 // fire regardless of what the prompt says about time).
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, copyFileSync, statSync, writeFileSync } from 'node:fs';

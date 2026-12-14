@@ -15,7 +15,7 @@ import { Plugin } from '@opencode/plugin';
 import { createRun, systemClock } from '@mark1312/temporal';
 
 // Defaults; setup() overrides from ctx.options (plugin config) or env.
-// NOTE: env alone is unreliable — a long-lived shared OpenCode server
+// NOTE: env alone is unreliable - a long-lived shared OpenCode server
 // process may have been started without these vars (verified 2026-12-14).
 const DEFAULT_TOTAL_MS = 300_000;
 const DEFAULT_RESERVE_MS = 60_000;
@@ -45,7 +45,7 @@ export default Plugin.define({
     const totalMs = Number(ctx.options?.totalMs ?? process.env.TEMPORAL_TOTAL_MS ?? DEFAULT_TOTAL_MS);
     const reserveMs = Number(ctx.options?.reserveMs ?? process.env.TEMPORAL_RESERVE_MS ?? DEFAULT_RESERVE_MS);
     // ctx.location.directory is the project dir; ctx.directory and
-    // process.cwd() are the server's own location (often the home dir) —
+    // process.cwd() are the server's own location (often the home dir) -
     // verified live 2026-12-14: logs went to ~/temporal-plugin.log until
     // this was fixed to prefer location.directory.
     const directory = ctx.location?.directory ?? ctx.directory ?? process.cwd();

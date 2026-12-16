@@ -306,7 +306,6 @@ export class TemporalRun implements RunHandle {
       stuckSuspected: signals.length > 0,
       estimateState: this.#tracker.runEstimate(this.#totalMilestones, this.#minSamples).state,
     };
-    this.#tracker.clearOpenOperations();
     this.onFinish?.();
     return this.#finished;
   }
